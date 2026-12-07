@@ -41,7 +41,7 @@ Screens to have open, in order: the README on GitHub, the Snowflake worksheet wi
 > *(First tab)* The answer to my question: patient experience climbs steadily
 > with stars. At 1-star hospitals the median share of patients who'd definitely
 > recommend is 57%, and at 5-star hospitals it's 78%. Death rates also fall. But ER
-> wait time is flat, about 165 to 170 minutes at every rating, so the star rating
+> wait time is flat, about 172 to 174 minutes at every rating, so the star rating
 > tells you little about ER speed.
 > *(Explore any outcome)* I can switch to any outcome and hover over individual hospitals.
 > *(Map)* By state, the Upper Midwest and Mountain West rate highest.

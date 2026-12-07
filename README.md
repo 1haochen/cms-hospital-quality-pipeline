@@ -39,19 +39,46 @@ Four datasets from the [CMS Provider Data Catalog](https://data.cms.gov/provider
 
 HCAHPS has about 110 answer rows per hospital (512k rows). The extractor filters it server-side to the 15 summary measures the project uses: star rating, "would recommend", overall rating and topic linear scores.
 
-## Key findings (acute-care hospitals, CMS data as of the latest snapshot)
+## Key findings (acute-care hospitals, from `snowflake/02_verify.sql`)
 
 | Star rating tier | Hospitals | Would definitely recommend | Median ER time | Hospital-wide death rate |
 |---|---|---|---|---|
-| High (4–5 ★) | 1,328 | **74.0%** | 164 min | **3.63%** |
-| Middle (3 ★) | 981 | 68.7% | 168 min | 3.96% |
-| Low (1–2 ★) | 857 | **63.4%** | 168 min | **4.33%** |
+| High (4–5 ★) | 1,067 | **73.1%** | 172 min | **3.55%** |
+| Middle (3 ★) | 842 | 67.7% | 174 min | 3.91% |
+| Low (1–2 ★) | 745 | **62.0%** | 174 min | **4.28%** |
 
 * **Patient experience tracks the star rating closely.** Among 1-star hospitals, a median of 57% of patients would definitely recommend the hospital. Among 5-star hospitals the median is 78%.
-* **Death rates are lower at higher-rated hospitals**: 3.63% vs 4.33% hospital-wide mortality.
-* **ER wait time barely changes with the rating.** The median is about 165–170 minutes in every tier, so star ratings say little about ER speed.
+* **Death rates are lower at higher-rated hospitals**: 3.55% vs 4.28% hospital-wide mortality.
+* **ER wait time barely changes with the rating.** The median is 172–174 minutes in every tier, so star ratings say little about ER speed.
 * **Ownership:** non-profit hospitals average 3.32★, for-profit 2.81★ and state/local government 2.86★.
 * **Chicago:** Chicago-metro hospitals average more stars than the rest of Illinois (3.2 vs 2.8), but fewer of their patients would definitely recommend them.
+
+## Screenshots
+
+**Streamlit app**, star rating vs outcomes: patient experience rises with stars, ER time stays flat.
+![App overview](docs/screenshots/01_app_overview.png)
+
+| | |
+|---|---|
+| ![Explore any outcome](docs/screenshots/02_app_explore_outcome.png) Explore any outcome (hover for hospital names) | ![State map](docs/screenshots/03_app_state_map.png) Quality by state |
+| ![Ownership and Chicago](docs/screenshots/04_app_ownership_chicago.png) Ownership + Chicago vs Illinois vs US | ![Hospital lookup](docs/screenshots/05_app_hospital_lookup.png) Hospital lookup |
+| ![Chicago filter](docs/screenshots/06_app_chicago_filter.png) Chicago-metro filter: KPIs compared with the US | ![dbt build](docs/screenshots/11_dbt_build.png) `dbt build` on Snowflake: 57/57 pass |
+
+**dbt lineage** (`dbt docs serve`): raw sources → staging → intermediate → marts, plus the seed and singular tests.
+![dbt lineage](docs/screenshots/10_dbt_lineage.png)
+
+**Airflow**: successful run of `hospital_quality_pipeline` (≈3 min). Four parallel loads → `dbt build` → Snowflake verification.
+![Airflow graph](docs/screenshots/07_airflow_graph.png)
+
+| | |
+|---|---|
+| ![Task instances](docs/screenshots/08_airflow_task_instances.png) Task instances and durations | ![Report log](docs/screenshots/09_airflow_report_log.png) `report_results` log: row counts pulled from XCom |
+
+**Snowflake**: raw and mart tables, plus the verification queries.
+
+| | |
+|---|---|
+| ![Snowsight catalog](docs/screenshots/13_snowflake_catalog.png) | ![Verify queries](docs/screenshots/12_snowflake_verify.png) Results of `snowflake/02_verify.sql` (run with the Python connector) |
 
 ---
 
