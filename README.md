@@ -148,7 +148,10 @@ cp .env.example .env                         # same values; key path is inside t
 ./sync_project.sh                            # copy extract/ + dbt project + key into include/
 astro dev start                              # prints the Airflow UI URL
 ```
-Then trigger **`hospital_quality_pipeline`**. The Snowflake connection is defined through the `AIRFLOW_CONN_SNOWFLAKE_DEFAULT` env var, so no UI setup is needed.
+Then trigger **`hospital_quality_pipeline`**. A full run takes about 3 minutes. The Snowflake connection is defined through the `AIRFLOW_CONN_SNOWFLAKE_DEFAULT` env var (key-pair, `"authenticator": "SNOWFLAKE_JWT"`), so no UI setup is needed.
+
+> **After changing `extract/` or the dbt project, re-run `./sync_project.sh`.** The container only sees the copies in `airflow/include/`.
+> The DAG uses `max_active_runs=1`: runs overwrite the same raw tables and share dbt's package folder, so overlapping runs would race each other.
 
 ### Alternative extract: Fivetran Connector SDK
 The same extraction logic is packaged as a Fivetran connector:

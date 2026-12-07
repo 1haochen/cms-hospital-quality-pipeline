@@ -29,7 +29,7 @@ RAW_TABLES = ["raw_hospitals", "raw_hcahps", "raw_timely_care", "raw_complicatio
 default_args = {
     "owner": "yihao",
     "retries": 2,
-    "retry_delay": timedelta(minutes=5),
+    "retry_delay": timedelta(minutes=1),
 }
 
 
@@ -60,6 +60,9 @@ with DAG(
     schedule="@weekly",
     start_date=datetime(2026, 12, 1),
     catchup=False,
+    # one run at a time: runs overwrite the same raw tables and share dbt's
+    # package/target folders, so overlapping runs would race each other
+    max_active_runs=1,
     default_args=default_args,
     tags=["mlds430", "cms", "snowflake", "dbt"],
 ) as dag:
