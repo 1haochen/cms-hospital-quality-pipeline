@@ -1,0 +1,6 @@
+api-server:
+    port: "8091"
+postgres:
+    port: "5441"
+project:
+    name: hospital-quality

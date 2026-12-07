@@ -1,0 +1,11 @@
+version: 2
+
+seeds:
+  - name: measure_catalog
+    description: >
+      Hand-curated metadata for every CMS measure in the project: short name,
+      category, unit, whether a higher score is better, and whether it is a key
+      measure shown in the app.
+    columns:
+      - name: measure_id
+        data_tests: [unique, not_null]

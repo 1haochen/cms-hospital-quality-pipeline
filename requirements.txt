@@ -1,0 +1,14 @@
+# Local development (extract, dbt, Streamlit). Python 3.11-3.13.
+requests
+pandas
+snowflake-connector-python[pandas]
+python-dotenv
+streamlit
+plotly
+dbt-core~=1.10
+dbt-snowflake~=1.10
+# optional: offline dev without Snowflake
+dbt-duckdb
+duckdb
+# optional: test / deploy the Fivetran connector
+fivetran-connector-sdk

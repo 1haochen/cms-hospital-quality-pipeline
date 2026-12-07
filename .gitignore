@@ -1,0 +1,27 @@
+.env
+.venv/
+__pycache__/
+*.p8
+*.pem
+.DS_Store
+# dbt
+dbt/hospital_quality/target/
+dbt/hospital_quality/dbt_packages/
+dbt/hospital_quality/logs/
+dbt/hospital_quality/.user.yml
+logs/
+# fivetran debug output
+extract/fivetran_connector/files/
+extract/fivetran_connector/warehouse.db
+extract/fivetran_connector/state.json
+extract/fivetran_connector/crash-reports/
+# airflow (astro)
+airflow/.astro/*
+!airflow/.astro/config.yaml
+airflow/include/rsa_key.p8
+airflow/include/hospital_quality/
+airflow/include/extract/
+airflow/airflow_settings.yaml
+airflow/.env
+data/
+.claude/

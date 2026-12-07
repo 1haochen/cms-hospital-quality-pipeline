@@ -1,0 +1,31 @@
+name: hospital_quality
+version: "1.0.0"
+config-version: 2
+profile: hospital_quality
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+analysis-paths: ["analyses"]
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  hospital_quality:
+    staging:
+      +materialized: view
+      +schema: hq_staging
+    intermediate:
+      +materialized: view
+      +schema: hq_staging
+    marts:
+      +materialized: table
+      +schema: hq_marts
+
+seeds:
+  hospital_quality:
+    +schema: hq_marts
+    measure_catalog:
+      +column_types:
+        higher_is_better: boolean
+        is_key_measure: boolean

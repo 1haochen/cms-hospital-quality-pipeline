@@ -1,0 +1,98 @@
+version: 2
+
+models:
+  - name: dim_hospital
+    description: One row per hospital with location, type, ownership and star ratings.
+    columns:
+      - name: facility_id
+        data_tests: [unique, not_null]
+      - name: overall_star_rating
+        description: CMS overall star rating 1-5 (NULL = not rated).
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
+      - name: star_rating_tier
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['High (4-5 stars)', 'Middle (3 stars)', 'Low (1-2 stars)', 'Not rated']
+
+  - name: dim_measure
+    description: One row per quality measure, with category and direction (higher_is_better) from the measure_catalog seed.
+    columns:
+      - name: measure_id
+        data_tests: [unique, not_null]
+      - name: category
+        data_tests: [not_null]
+
+  - name: fct_hospital_measures
+    description: >
+      One row per hospital per measure with a numeric score, compared with the
+      national average/median. performance_percentile is direction-adjusted
+      (1.0 = best hospital on that measure).
+    columns:
+      - name: hospital_measure_id
+        description: Surrogate key facility_id-measure_id.
+        data_tests: [unique, not_null]
+      - name: facility_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_hospital')
+                field: facility_id
+      - name: measure_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_measure')
+                field: measure_id
+      - name: performance_percentile
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 1
+      - name: vs_national_avg
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Better', 'Same', 'Worse']
+
+  - name: fct_hospital_scorecard
+    description: One row per hospital with key measures pivoted into columns. Feeds the Streamlit app.
+    columns:
+      - name: facility_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_hospital')
+                field: facility_id
+      - name: pct_definitely_recommend
+        description: "% of surveyed patients who would definitely recommend the hospital (H_RECMND_DY)."
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 100
+      - name: er_median_minutes
+        description: Median minutes patients spent in the ER before leaving (OP_18b). Lower is better.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+      - name: hospital_wide_death_rate
+        description: Hybrid hospital-wide all-cause risk-standardized mortality rate (%). Lower is better.
+      - name: pct_measures_better_than_avg
+        description: Share of the hospital's measures that beat the national average (0-1).
+
+  - name: agg_state_quality
+    description: One row per state - hospital counts and average quality metrics (used for the map).
+    columns:
+      - name: state
+        data_tests: [unique, not_null]

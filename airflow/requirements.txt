@@ -1,0 +1,6 @@
+# Python packages for the Airflow image (the extract step runs in Airflow's env)
+requests
+pandas
+snowflake-connector-python[pandas]
+python-dotenv
+apache-airflow-providers-snowflake

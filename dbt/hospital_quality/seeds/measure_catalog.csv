@@ -1,0 +1,71 @@
+measure_id,measure_short_name,category,unit,higher_is_better,is_key_measure
+H_STAR_RATING,Patient survey star rating,Patient Experience,stars (1-5),true,true
+H_RECMND_DY,Would definitely recommend,Patient Experience,% of patients,true,true
+H_RECMND_PY,Would probably recommend,Patient Experience,% of patients,true,false
+H_RECMND_DN,Would not recommend,Patient Experience,% of patients,false,false
+H_RECMND_LINEAR_SCORE,Recommend hospital (linear score),Patient Experience,score (0-100),true,false
+H_HSP_RATING_9_10,Rated hospital 9-10,Patient Experience,% of patients,true,true
+H_HSP_RATING_7_8,Rated hospital 7-8,Patient Experience,% of patients,true,false
+H_HSP_RATING_0_6,Rated hospital 0-6,Patient Experience,% of patients,false,false
+H_HSP_RATING_LINEAR_SCORE,Overall rating (linear score),Patient Experience,score (0-100),true,false
+H_COMP_1_LINEAR_SCORE,Nurse communication,Patient Experience,score (0-100),true,false
+H_COMP_2_LINEAR_SCORE,Doctor communication,Patient Experience,score (0-100),true,false
+H_COMP_3_LINEAR_SCORE,Staff responsiveness,Patient Experience,score (0-100),true,false
+H_COMP_5_LINEAR_SCORE,Communication about medicines,Patient Experience,score (0-100),true,false
+H_COMP_6_LINEAR_SCORE,Discharge information,Patient Experience,score (0-100),true,false
+H_CLEAN_LINEAR_SCORE,Cleanliness,Patient Experience,score (0-100),true,false
+OP_18a,ED time - all patients,Emergency Care,minutes,false,false
+OP_18b,ED time - median minutes,Emergency Care,minutes,false,true
+OP_18c,ED time - psychiatric patients,Emergency Care,minutes,false,false
+OP_18d,ED time - transferred patients,Emergency Care,minutes,false,false
+OP_22,Left ED before being seen,Emergency Care,% of patients,false,true
+OP_23,Head CT results within 45 min (stroke),Emergency Care,% of patients,true,false
+EDV,Emergency department volume,Emergency Care,category,,false
+SEP_1,Appropriate sepsis care,Sepsis Care,% of patients,true,true
+SEP_SH_3HR,Septic shock 3-hour bundle,Sepsis Care,% of patients,true,false
+SEP_SH_6HR,Septic shock 6-hour bundle,Sepsis Care,% of patients,true,false
+SEV_SEP_3HR,Severe sepsis 3-hour bundle,Sepsis Care,% of patients,true,false
+SEV_SEP_6HR,Severe sepsis 6-hour bundle,Sepsis Care,% of patients,true,false
+IMM_3,Staff flu vaccination,Preventive Care,% of staff,true,false
+OP_29,Appropriate colonoscopy follow-up,Preventive Care,% of patients,true,false
+OP_31,Vision improved after cataract surgery,Surgical Care,% of patients,true,false
+AFH,Age Friendly Hospital measure,Structural,points (0-5),true,false
+PSSM,Patient Safety Structural measure,Structural,points (0-5),true,false
+HH_AKI,Hospital harm - acute kidney injury,Hospital Harm,% of patients,false,false
+HH_HYPER,Hospital harm - severe hyperglycemia,Hospital Harm,% of patients,false,false
+HH_HYPO,Hospital harm - severe hypoglycemia,Hospital Harm,% of patients,false,false
+HH_ORAE,Hospital harm - opioid adverse events,Hospital Harm,% of patients,false,false
+HH_PI,Hospital harm - pressure injury,Hospital Harm,% of patients,false,false
+IP_ExRad,Excessive CT radiation dose,Hospital Harm,% of scans,false,false
+SAFE_USE_OF_OPIOIDS,Concurrent opioid prescribing,Hospital Harm,% of patients,false,false
+OP_40,STEMI timely treatment,Electronic Clinical Quality,% of patients,true,false
+MCS,Malnutrition care score,Electronic Clinical Quality,score,true,false
+MCS_Malnutrition_Diagnosis_Documented,Malnutrition diagnosis documented,Electronic Clinical Quality,% of patients,true,false
+MCS_Malnutrition_Screening,Malnutrition screening,Electronic Clinical Quality,% of patients,true,false
+MCS_Nutrition_Assessment,Nutrition assessment,Electronic Clinical Quality,% of patients,true,false
+MCS_Nutrition_Care_Plan,Nutrition care plan,Electronic Clinical Quality,% of patients,true,false
+STK_02,Stroke - discharged on antithrombotic,Electronic Clinical Quality,% of patients,true,false
+STK_03,Stroke - anticoagulation for AFib,Electronic Clinical Quality,% of patients,true,false
+STK_05,Stroke - antithrombotic by day 2,Electronic Clinical Quality,% of patients,true,false
+VTE_1,VTE prophylaxis,Electronic Clinical Quality,% of patients,true,false
+VTE_2,ICU VTE prophylaxis,Electronic Clinical Quality,% of patients,true,false
+MORT_30_AMI,30-day death rate - heart attack,Mortality,% of patients,false,true
+MORT_30_HF,30-day death rate - heart failure,Mortality,% of patients,false,true
+MORT_30_PN,30-day death rate - pneumonia,Mortality,% of patients,false,true
+MORT_30_STK,30-day death rate - stroke,Mortality,% of patients,false,true
+MORT_30_COPD,30-day death rate - COPD,Mortality,% of patients,false,false
+MORT_30_CABG,30-day death rate - CABG surgery,Mortality,% of patients,false,false
+Hybrid_HWM,Hospital-wide mortality rate,Mortality,% of patients,false,true
+ISCMR,Surgical complications mortality rate,Mortality,per 1000 patients,false,false
+COMP_HIP_KNEE,Hip/knee replacement complications,Complications,% of patients,false,false
+PSI_90,Patient safety composite (PSI 90),Complications,ratio,false,true
+PSI_03,Pressure ulcer rate,Complications,per 1000 discharges,false,false
+PSI_06,Iatrogenic pneumothorax rate,Complications,per 1000 discharges,false,false
+PSI_08,In-hospital fall fracture rate,Complications,per 1000 discharges,false,false
+PSI_09,Postoperative hemorrhage rate,Complications,per 1000 discharges,false,false
+PSI_10,Postoperative kidney injury rate,Complications,per 1000 discharges,false,false
+PSI_11,Postoperative respiratory failure rate,Complications,per 1000 discharges,false,false
+PSI_12,Perioperative PE/DVT rate,Complications,per 1000 discharges,false,false
+PSI_13,Postoperative sepsis rate,Complications,per 1000 discharges,false,false
+PSI_14,Postoperative wound dehiscence rate,Complications,per 1000 discharges,false,false
+PSI_15,Accidental puncture/laceration rate,Complications,per 1000 discharges,false,false

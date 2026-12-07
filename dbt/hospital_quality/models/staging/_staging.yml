@@ -1,0 +1,86 @@
+version: 2
+
+models:
+  - name: stg_cms__hospitals
+    description: Cleaned hospital attributes. Star rating cast to int, ownership grouped, Chicago-area flag added.
+    columns:
+      - name: facility_id
+        description: CMS Certification Number (hospital ID).
+        data_tests: [unique, not_null]
+      - name: overall_star_rating
+        description: CMS overall hospital star rating (1-5); NULL if not rated.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
+      - name: ownership_group
+        description: Ownership collapsed into Non-profit / For-profit / State-Local Government / Federal-Tribal.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Non-profit', 'For-profit', 'State / Local Government', 'Federal / Tribal']
+      - name: is_chicago_area
+        description: True for hospitals in Illinois counties of the Chicago metro area.
+
+  - name: stg_cms__hcahps
+    description: HCAHPS patient survey summary measures, one row per hospital per measure.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [facility_id, measure_id]
+    columns:
+      - name: facility_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_cms__hospitals')
+                field: facility_id
+      - name: answer_percent
+        description: Percent of patients giving this answer (0-100).
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 100
+      - name: star_rating
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
+
+  - name: stg_cms__timely_care
+    description: Timely & Effective Care measures (ER wait times, sepsis care, ...), one row per hospital per measure.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [facility_id, measure_id]
+    columns:
+      - name: facility_id
+        data_tests: [not_null]
+      - name: score
+        description: Numeric score; NULL when not available. Units depend on the measure (see dim_measure).
+      - name: score_category
+        description: Only for EDV (ER volume) - low / medium / high / very high.
+
+  - name: stg_cms__complications
+    description: Complications & Deaths measures (30-day death rates, PSI), one row per hospital per measure.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [facility_id, measure_id]
+    columns:
+      - name: facility_id
+        data_tests: [not_null]
+      - name: cms_compared_to_national
+        description: CMS's statistical comparison with the national rate.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Better', 'No Different', 'Worse']
+
+  - name: int_measures_unioned
+    description: All three measure sources stacked into one long table (hospital x measure).

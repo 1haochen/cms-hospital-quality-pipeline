@@ -1,0 +1,37 @@
+version: 2
+
+sources:
+  - name: cms
+    description: >
+      Raw CMS Hospital Care Compare tables, loaded untouched from the CMS
+      Provider Data Catalog API (by extract/load_to_snowflake.py or the
+      Fivetran connector). Every column is text.
+    # Defaults match extract/load_to_snowflake.py. Set RAW_DATABASE / RAW_SCHEMA
+    # to read the Fivetran-synced tables instead (see README).
+    database: "{{ env_var('RAW_DATABASE', 'RAW') if target.type == 'snowflake' else target.database }}"
+    schema: "{{ env_var('RAW_SCHEMA', 'CMS_HOSPITAL') }}"
+    tables:
+      - name: raw_hospitals
+        description: Hospital General Information (CMS dataset xubh-q36u). One row per hospital.
+        columns:
+          - name: facility_id
+            description: CMS Certification Number (CCN), the hospital ID.
+            data_tests: [unique, not_null]
+      - name: raw_hcahps
+        description: Patient survey (HCAHPS) results (dgck-syfz), filtered to summary measures.
+        data_tests:
+          - dbt_utils.unique_combination_of_columns:
+              arguments:
+                combination_of_columns: [facility_id, hcahps_measure_id]
+      - name: raw_timely_care
+        description: Timely and Effective Care measures (yv7e-xc69), e.g. ER wait times, sepsis care.
+        data_tests:
+          - dbt_utils.unique_combination_of_columns:
+              arguments:
+                combination_of_columns: [facility_id, measure_id]
+      - name: raw_complications
+        description: Complications and Deaths measures (ynj2-r877), e.g. 30-day death rates.
+        data_tests:
+          - dbt_utils.unique_combination_of_columns:
+              arguments:
+                combination_of_columns: [facility_id, measure_id]

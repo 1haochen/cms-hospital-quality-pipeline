@@ -1,0 +1,20 @@
+# Credentials come from environment variables (see ../../.env.example).
+# Run dbt with:  dbt build --profiles-dir .
+hospital_quality:
+  target: "{{ env_var('DBT_TARGET', 'dev') }}"
+  outputs:
+    dev:                     # Snowflake (the real warehouse)
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE', 'ACCOUNTADMIN') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'COMPUTE_WH') }}"
+      database: "{{ env_var('DBT_DATABASE', 'DBT_DB') }}"
+      schema: hq
+      threads: 4
+    local:                   # offline dev: DuckDB file written by load_to_snowflake.py --duckdb
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH', '../../data/local.duckdb') }}"
+      schema: hq
+      threads: 4
